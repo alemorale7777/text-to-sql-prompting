@@ -108,6 +108,27 @@ export function questionBlock(item: QuestionItem): string {
 }
 
 /**
+ * Build the full decompose (schema + few-shot + chain-of-thought) system prompt.
+ *
+ * This is the strongest single-pass prompt on the ladder and is REUSED verbatim
+ * as the generation prompt by every rung above `decompose` (self-correct,
+ * self-consistency, agent). Centralising it here means those higher rungs differ
+ * from `decompose` only in their *control flow* (retry / sampling / verify), not
+ * in how they ask the question — keeping the ablation honest and the code DRY.
+ *
+ * @param exemplars Already-selected exemplars (pass [] to omit the few-shot block).
+ */
+export function buildDecomposeSystem(task: Task, exemplars: QuestionItem[]): string {
+  return joinSections(
+    BASE_SYSTEM,
+    schemaBlock(task),
+    SQLITE_DIALECT_NOTES,
+    exemplarsBlock(exemplars),
+    REASONING_SCAFFOLD,
+  );
+}
+
+/**
  * Join non-empty prompt sections with blank-line separators. Keeps composition
  * DRY: each rung just lists the sections it wants and `falsy`/empty ones drop
  * out cleanly.
