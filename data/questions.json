@@ -1,0 +1,250 @@
+[
+  {
+    "id": "q01",
+    "question": "How many users are there in total?",
+    "goldSql": "SELECT COUNT(*) AS total_users FROM users;",
+    "difficulty": "simple",
+    "isExemplar": true
+  },
+  {
+    "id": "q02",
+    "question": "List the email addresses of all users in Canada.",
+    "goldSql": "SELECT email FROM users WHERE country = 'CA';",
+    "difficulty": "simple"
+  },
+  {
+    "id": "q03",
+    "question": "How many subscriptions are currently active?",
+    "goldSql": "SELECT COUNT(*) AS active_subscriptions FROM subscriptions WHERE status = 'active';",
+    "difficulty": "simple",
+    "isExemplar": true
+  },
+  {
+    "id": "q04",
+    "question": "What is the total amount, in cents, of all paid invoices?",
+    "goldSql": "SELECT SUM(amount_cents) AS total_paid_cents FROM invoices WHERE status = 'paid';",
+    "difficulty": "simple"
+  },
+  {
+    "id": "q05",
+    "question": "How many users signed up on or after 2025-07-01?",
+    "goldSql": "SELECT COUNT(*) AS signups FROM users WHERE created_at >= '2025-07-01';",
+    "difficulty": "simple"
+  },
+  {
+    "id": "q06",
+    "question": "Count the number of users in each country, ordered from most to fewest.",
+    "goldSql": "SELECT country, COUNT(*) AS user_count FROM users GROUP BY country ORDER BY user_count DESC, country;",
+    "difficulty": "simple"
+  },
+  {
+    "id": "q07",
+    "question": "List all plan names and their monthly or yearly price in cents, cheapest first.",
+    "goldSql": "SELECT name, price_cents, interval FROM plans ORDER BY price_cents ASC;",
+    "difficulty": "simple"
+  },
+  {
+    "id": "q08",
+    "question": "How many invoices are still open (unpaid)?",
+    "goldSql": "SELECT COUNT(*) AS open_invoices FROM invoices WHERE status = 'open';",
+    "difficulty": "simple"
+  },
+  {
+    "id": "q09",
+    "question": "What is the average amount in cents of a paid invoice?",
+    "goldSql": "SELECT AVG(amount_cents) AS avg_paid_cents FROM invoices WHERE status = 'paid';",
+    "difficulty": "simple"
+  },
+  {
+    "id": "q10",
+    "question": "How many distinct event types are recorded?",
+    "goldSql": "SELECT COUNT(DISTINCT type) AS event_types FROM events;",
+    "difficulty": "simple"
+  },
+  {
+    "id": "q11",
+    "question": "Show the count of events per event type, most frequent first.",
+    "goldSql": "SELECT type, COUNT(*) AS event_count FROM events GROUP BY type ORDER BY event_count DESC, type;",
+    "difficulty": "simple"
+  },
+  {
+    "id": "q12",
+    "question": "Which event types occurred more than 50 times?",
+    "goldSql": "SELECT type, COUNT(*) AS event_count FROM events GROUP BY type HAVING COUNT(*) > 50 ORDER BY event_count DESC;",
+    "difficulty": "simple"
+  },
+  {
+    "id": "q13",
+    "question": "List the names of users in the United States, sorted alphabetically.",
+    "goldSql": "SELECT name FROM users WHERE country = 'US' ORDER BY name;",
+    "difficulty": "simple"
+  },
+  {
+    "id": "q14",
+    "question": "How many subscriptions have been canceled?",
+    "goldSql": "SELECT COUNT(*) AS canceled FROM subscriptions WHERE status = 'canceled';",
+    "difficulty": "simple"
+  },
+  {
+    "id": "q15",
+    "question": "What is the largest single invoice amount in cents?",
+    "goldSql": "SELECT MAX(amount_cents) AS max_invoice_cents FROM invoices;",
+    "difficulty": "simple"
+  },
+  {
+    "id": "q16",
+    "question": "How many invoices were issued in 2025?",
+    "goldSql": "SELECT COUNT(*) AS invoices_2025 FROM invoices WHERE issued_at >= '2025-01-01' AND issued_at < '2026-01-01';",
+    "difficulty": "simple"
+  },
+  {
+    "id": "q17",
+    "question": "For each plan, how many subscriptions reference it? Show the plan name and the count.",
+    "goldSql": "SELECT p.name, COUNT(s.id) AS subscription_count FROM plans p LEFT JOIN subscriptions s ON s.plan_id = p.id GROUP BY p.id, p.name ORDER BY subscription_count DESC, p.name;",
+    "difficulty": "join",
+    "isExemplar": true
+  },
+  {
+    "id": "q18",
+    "question": "List each user's name alongside the name of the plan they are subscribed to.",
+    "goldSql": "SELECT u.name AS user_name, p.name AS plan_name FROM users u JOIN subscriptions s ON s.user_id = u.id JOIN plans p ON p.id = s.plan_id ORDER BY u.name;",
+    "difficulty": "join"
+  },
+  {
+    "id": "q19",
+    "question": "What is the total paid invoice revenue, in cents, broken down by user country?",
+    "goldSql": "SELECT u.country, SUM(i.amount_cents) AS revenue_cents FROM users u JOIN invoices i ON i.user_id = u.id WHERE i.status = 'paid' GROUP BY u.country ORDER BY revenue_cents DESC;",
+    "difficulty": "join"
+  },
+  {
+    "id": "q20",
+    "question": "Show the top 5 users by total paid invoice amount, with their name and total in cents.",
+    "goldSql": "SELECT u.name, SUM(i.amount_cents) AS total_cents FROM users u JOIN invoices i ON i.user_id = u.id WHERE i.status = 'paid' GROUP BY u.id, u.name ORDER BY total_cents DESC, u.name LIMIT 5;",
+    "difficulty": "join",
+    "isExemplar": true
+  },
+  {
+    "id": "q21",
+    "question": "How many active subscriptions are on the Pro plan?",
+    "goldSql": "SELECT COUNT(*) AS active_pro FROM subscriptions s JOIN plans p ON p.id = s.plan_id WHERE p.name = 'Pro' AND s.status = 'active';",
+    "difficulty": "join"
+  },
+  {
+    "id": "q22",
+    "question": "For each plan, what is the total revenue in cents from paid invoices by users on that plan?",
+    "goldSql": "SELECT p.name, SUM(i.amount_cents) AS revenue_cents FROM plans p JOIN subscriptions s ON s.plan_id = p.id JOIN invoices i ON i.user_id = s.user_id AND i.status = 'paid' GROUP BY p.id, p.name ORDER BY revenue_cents DESC;",
+    "difficulty": "join"
+  },
+  {
+    "id": "q23",
+    "question": "List the name and country of every user who has logged at least one 'export' event.",
+    "goldSql": "SELECT DISTINCT u.name, u.country FROM users u JOIN events e ON e.user_id = u.id WHERE e.type = 'export' ORDER BY u.name;",
+    "difficulty": "join"
+  },
+  {
+    "id": "q24",
+    "question": "How many events has each user generated? Return the user's name and event count, busiest user first, top 10.",
+    "goldSql": "SELECT u.name, COUNT(e.id) AS event_count FROM users u JOIN events e ON e.user_id = u.id GROUP BY u.id, u.name ORDER BY event_count DESC, u.name LIMIT 10;",
+    "difficulty": "join",
+    "isExemplar": true
+  },
+  {
+    "id": "q25",
+    "question": "List the names of users who have at least one open invoice.",
+    "goldSql": "SELECT DISTINCT u.name FROM users u JOIN invoices i ON i.user_id = u.id WHERE i.status = 'open' ORDER BY u.name;",
+    "difficulty": "join"
+  },
+  {
+    "id": "q26",
+    "question": "Which plans have at least 10 subscriptions? Show the plan name and count.",
+    "goldSql": "SELECT p.name, COUNT(s.id) AS subscription_count FROM plans p JOIN subscriptions s ON s.plan_id = p.id GROUP BY p.id, p.name HAVING COUNT(s.id) >= 10 ORDER BY subscription_count DESC;",
+    "difficulty": "join"
+  },
+  {
+    "id": "q27",
+    "question": "For each country, how many users have an active subscription?",
+    "goldSql": "SELECT u.country, COUNT(*) AS active_users FROM users u JOIN subscriptions s ON s.user_id = u.id WHERE s.status = 'active' GROUP BY u.country ORDER BY active_users DESC, u.country;",
+    "difficulty": "join"
+  },
+  {
+    "id": "q28",
+    "question": "What is the average number of paid invoices per user, counting only users who have at least one paid invoice?",
+    "goldSql": "SELECT AVG(cnt) AS avg_paid_invoices FROM (SELECT user_id, COUNT(*) AS cnt FROM invoices WHERE status = 'paid' GROUP BY user_id);",
+    "difficulty": "complex"
+  },
+  {
+    "id": "q29",
+    "question": "List the names of users whose total paid invoice amount exceeds the average total paid amount across all paying users.",
+    "goldSql": "SELECT u.name, SUM(i.amount_cents) AS total_cents FROM users u JOIN invoices i ON i.user_id = u.id WHERE i.status = 'paid' GROUP BY u.id, u.name HAVING SUM(i.amount_cents) > (SELECT AVG(user_total) FROM (SELECT SUM(amount_cents) AS user_total FROM invoices WHERE status = 'paid' GROUP BY user_id)) ORDER BY total_cents DESC, u.name;",
+    "difficulty": "complex",
+    "isExemplar": true
+  },
+  {
+    "id": "q30",
+    "question": "Find users who have never generated an 'upgrade' event. Return their names.",
+    "goldSql": "SELECT u.name FROM users u WHERE NOT EXISTS (SELECT 1 FROM events e WHERE e.user_id = u.id AND e.type = 'upgrade') ORDER BY u.name;",
+    "difficulty": "complex"
+  },
+  {
+    "id": "q31",
+    "question": "For each user, rank their plans-priced paid revenue and return the single highest-paying user per country: name, country, and total paid cents.",
+    "goldSql": "SELECT name, country, total_cents FROM (SELECT u.name, u.country, SUM(i.amount_cents) AS total_cents, ROW_NUMBER() OVER (PARTITION BY u.country ORDER BY SUM(i.amount_cents) DESC, u.name) AS rn FROM users u JOIN invoices i ON i.user_id = u.id WHERE i.status = 'paid' GROUP BY u.id, u.name, u.country) WHERE rn = 1 ORDER BY total_cents DESC, country;",
+    "difficulty": "complex",
+    "isExemplar": true
+  },
+  {
+    "id": "q32",
+    "question": "What share of all subscriptions is canceled, as a percentage rounded to one decimal place?",
+    "goldSql": "SELECT ROUND(100.0 * SUM(CASE WHEN status = 'canceled' THEN 1 ELSE 0 END) / COUNT(*), 1) AS canceled_pct FROM subscriptions;",
+    "difficulty": "complex"
+  },
+  {
+    "id": "q33",
+    "question": "List the plan name with the highest average paid invoice amount among its subscribers, and that average in cents.",
+    "goldSql": "SELECT p.name, AVG(i.amount_cents) AS avg_cents FROM plans p JOIN subscriptions s ON s.plan_id = p.id JOIN invoices i ON i.user_id = s.user_id AND i.status = 'paid' GROUP BY p.id, p.name ORDER BY avg_cents DESC, p.name LIMIT 1;",
+    "difficulty": "complex"
+  },
+  {
+    "id": "q34",
+    "question": "Using a running total ordered by issue date, show each paid invoice's id, issued_at, amount in cents, and the cumulative paid revenue up to and including that invoice.",
+    "goldSql": "SELECT id, issued_at, amount_cents, SUM(amount_cents) OVER (ORDER BY issued_at, id ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS running_total_cents FROM invoices WHERE status = 'paid' ORDER BY issued_at, id;",
+    "difficulty": "complex",
+    "isExemplar": true
+  },
+  {
+    "id": "q35",
+    "question": "Which users have more than one canceled subscription? (Return their names; if none, the result is empty.)",
+    "goldSql": "SELECT u.name FROM users u JOIN subscriptions s ON s.user_id = u.id WHERE s.status = 'canceled' GROUP BY u.id, u.name HAVING COUNT(*) > 1 ORDER BY u.name;",
+    "difficulty": "complex"
+  },
+  {
+    "id": "q36",
+    "question": "Report each country's paid revenue in cents and its rank by revenue, highest revenue ranked 1.",
+    "goldSql": "SELECT u.country, SUM(i.amount_cents) AS revenue_cents, RANK() OVER (ORDER BY SUM(i.amount_cents) DESC) AS revenue_rank FROM users u JOIN invoices i ON i.user_id = u.id WHERE i.status = 'paid' GROUP BY u.country ORDER BY revenue_rank, u.country;",
+    "difficulty": "complex"
+  },
+  {
+    "id": "q37",
+    "question": "List the names of users who have a paid invoice but have never produced a 'login' event.",
+    "goldSql": "SELECT DISTINCT u.name FROM users u JOIN invoices i ON i.user_id = u.id AND i.status = 'paid' WHERE NOT EXISTS (SELECT 1 FROM events e WHERE e.user_id = u.id AND e.type = 'login') ORDER BY u.name;",
+    "difficulty": "complex"
+  },
+  {
+    "id": "q38",
+    "question": "List each user's name, their plan name, and their subscription status.",
+    "goldSql": "SELECT u.name AS user_name, p.name AS plan_name, s.status FROM users u JOIN subscriptions s ON s.user_id = u.id JOIN plans p ON p.id = s.plan_id ORDER BY u.name;",
+    "difficulty": "join"
+  },
+  {
+    "id": "q39",
+    "question": "How many paid invoices and how much paid revenue in cents did each country produce? Show country, invoice count, and revenue.",
+    "goldSql": "SELECT u.country, COUNT(i.id) AS paid_invoices, SUM(i.amount_cents) AS revenue_cents FROM users u JOIN invoices i ON i.user_id = u.id WHERE i.status = 'paid' GROUP BY u.country ORDER BY revenue_cents DESC, u.country;",
+    "difficulty": "join"
+  },
+  {
+    "id": "q40",
+    "question": "For users on the Enterprise plan, list their name and country.",
+    "goldSql": "SELECT u.name, u.country FROM users u JOIN subscriptions s ON s.user_id = u.id JOIN plans p ON p.id = s.plan_id WHERE p.name = 'Enterprise' ORDER BY u.name;",
+    "difficulty": "join"
+  }
+]
