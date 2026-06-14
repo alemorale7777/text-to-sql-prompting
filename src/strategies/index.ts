@@ -22,6 +22,7 @@ import { fewshot } from './fewshot.js';
 import { decompose } from './decompose.js';
 import { selfCorrect } from './selfCorrect.js';
 import { selfConsistency } from './selfConsistency.js';
+import { agent } from './agent.js';
 
 /**
  * The ladder, in increasing-sophistication order. Each rung adds exactly one
@@ -35,4 +36,5 @@ export const STRATEGIES: PromptStrategy[] = [
   decompose,
   selfCorrect,
   selfConsistency,
+  agent,
 ];
