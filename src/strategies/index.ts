@@ -20,10 +20,11 @@ import { naive } from './naive.js';
 import { schema } from './schema.js';
 import { fewshot } from './fewshot.js';
 import { decompose } from './decompose.js';
+import { selfCorrect } from './selfCorrect.js';
 
 /**
  * The ladder, in increasing-sophistication order. Each rung adds exactly one
  * technique to the one before it, so the eval reads as a clean ablation:
  *   naive → +schema → +few-shot → +reasoning → +self-correct → +self-consistency → +agent
  */
-export const STRATEGIES: PromptStrategy[] = [naive, schema, fewshot, decompose];
+export const STRATEGIES: PromptStrategy[] = [naive, schema, fewshot, decompose, selfCorrect];
