@@ -118,7 +118,7 @@
   },
   {
     "id": "q20",
-    "question": "Show the top 5 users by total paid invoice amount, with their name and total in cents.",
+    "question": "Show the top 5 users by total paid invoice amount, with their name and total in cents; break ties alphabetically by user name.",
     "goldSql": "SELECT u.name, SUM(i.amount_cents) AS total_cents FROM users u JOIN invoices i ON i.user_id = u.id WHERE i.status = 'paid' GROUP BY u.id, u.name ORDER BY total_cents DESC, u.name LIMIT 5;",
     "difficulty": "join",
     "isExemplar": true
@@ -187,7 +187,7 @@
   },
   {
     "id": "q31",
-    "question": "For each user, rank their plans-priced paid revenue and return the single highest-paying user per country: name, country, and total paid cents.",
+    "question": "For each country, return the single user with the highest total paid invoice amount, breaking ties alphabetically by user name: their name, country, and total paid amount in cents.",
     "goldSql": "SELECT name, country, total_cents FROM (SELECT u.name, u.country, SUM(i.amount_cents) AS total_cents, ROW_NUMBER() OVER (PARTITION BY u.country ORDER BY SUM(i.amount_cents) DESC, u.name) AS rn FROM users u JOIN invoices i ON i.user_id = u.id WHERE i.status = 'paid' GROUP BY u.id, u.name, u.country) WHERE rn = 1 ORDER BY total_cents DESC, country;",
     "difficulty": "complex",
     "isExemplar": true
