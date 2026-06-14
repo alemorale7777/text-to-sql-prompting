@@ -1,0 +1,32 @@
+{
+  "name": "text-to-sql-prompting",
+  "version": "0.1.0",
+  "description": "Measuring the accuracy lift of each prompting technique on text-to-SQL — execution-grounded evals, honest failure analysis.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Alejandro Morales",
+  "scripts": {
+    "build:db": "tsx scripts/build-db.ts",
+    "eval": "tsx src/eval/runner.ts",
+    "report": "tsx src/eval/report.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "text-to-sql",
+    "prompt-engineering",
+    "llm",
+    "evals",
+    "anthropic",
+    "claude"
+  ],
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.104.1"
+  },
+  "devDependencies": {
+    "@types/node": "^25.9.3",
+    "tsx": "^4.22.4",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.8"
+  }
+}
