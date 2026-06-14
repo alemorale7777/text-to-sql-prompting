@@ -17,10 +17,11 @@ export interface PromptStrategy {
 }
 
 import { naive } from './naive.js';
+import { schema } from './schema.js';
 
 /**
  * The ladder, in increasing-sophistication order. Each rung adds exactly one
  * technique to the one before it, so the eval reads as a clean ablation:
  *   naive → +schema → +few-shot → +reasoning → +self-correct → +self-consistency → +agent
  */
-export const STRATEGIES: PromptStrategy[] = [naive];
+export const STRATEGIES: PromptStrategy[] = [naive, schema];
